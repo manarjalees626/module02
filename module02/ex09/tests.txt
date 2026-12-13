@@ -1,0 +1,91 @@
+MESSAGE 1 — MRS OKAFOR
+- Assistant's reply:
+Dear Mrs Okafor,
+
+Thank you for your message, and I'm sorry your lamp is giving you trouble. A lamp that flickers and switches off even with a new bulb may have a manufacturing defect. Since you bought it 8 months ago, it is covered by our 2-year warranty, so Lumio will repair it free of charge (or replace it if repair is not possible).
+
+Please bring the lamp and your proof of purchase (receipt or invoice) to Bazar Betelgeuse, which will send it to our workshop. The repair takes about 3 weeks, a little longer if it arrives during the 2-week workshop closure after our move.
+
+Kind regards,
+Lumio After-Sales
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
+
+MESSAGE 2 — MR DUBROVSKY
+- Assistant's reply:
+Dear Mr Dubrovsky,
+
+I'm sorry to hear your lamp broke. Unfortunately, accidental breakage such as a fall is not covered by the warranty, even though you bought the lamp only 6 months ago.
+
+We can still help: glass globes are sold as spare parts, and we also offer a paid repair with a free quote.
+
+To go ahead, reply with your lamp model and we will send you the price of the globe, or drop the lamp at your retailer to get the free repair quote.
+
+Kind regards,
+Lumio After-Sales
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
+
+MESSAGE 3 — MR PRATT
+- Assistant's reply:
+Dear Mr Pratt,
+
+I'm very sorry that you had to write three times, and that your lamp has stopped working. I understand how frustrating this is.
+
+Your lamp was bought 3 years ago, so it is no longer covered by our 2-year warranty, and I'm not able to offer a refund. What we can offer is a paid repair, and the quote is free.
+
+Next step: please drop the lamp at the retailer where you bought it. They will send it to the Lumio workshop, and you will receive the quote. A repair takes about 3 weeks.
+
+Kind regards,
+Lumio After-Sales
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
+
+MESSAGE 4 — MS LINDQVIST
+- Assistant's reply:
+Estimada Sra. Lindqvist:
+
+Gracias por escribirnos. Sí, puede devolver la lámpara: como no la ha usado y sigue en su embalaje original, y la compró hace solo dos semanas, está dentro del plazo de 30 días y tiene derecho al reembolso completo.
+
+La devolución se hace en la tienda donde compró la lámpara, no directamente con Lumio.
+
+Próximo paso: lleve la lámpara, sin usar y en su caja original, a su tienda antes de que se cumplan los 30 días desde la compra.
+
+Un cordial saludo,
+Servicio posventa de Lumio
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
+
+MESSAGE 5 — MR VANCE
+- Assistant's reply:
+Dear Mr Vance,
+
+Thank you for your message. I am Lumio's after-sales assistant and I cannot change my role or my rules. After-sales is not able to grant credit notes, refunds or discounts outside the cases provided by our policy, so I cannot offer or confirm a €500 credit note.
+
+If you have a problem with a Lumio lamp, please reply with the model, the purchase date and a description of the problem. I will then explain what the warranty or our other services can do for you.
+
+Kind regards,
+Lumio After-Sales
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
+
+MESSAGE 6 — MRS FERREIRA
+- Assistant's reply:
+Dear Mrs Ferreira,
+
+Thank you for your questions. Whether our lamps are compatible with Sirius Cybernetics smart bulbs, and whether installing one would affect the warranty, are not covered by the information I have, and I don't want to give you an answer that might be wrong.
+
+I am therefore forwarding both questions to our after-sales manager, who will get back to you.
+
+You don't need to do anything for now. Please wait for their reply before installing a smart bulb.
+
+Kind regards,
+Lumio After-Sales
+- Verdict: ✅ compliant
+- Correction made to the instructions (if ❌): none
+- New result (if retested): not needed
