@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumio Move Planner</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 32px 16px; font-family: Arial, sans-serif;
+      background: #f3f5f7; color: #263238;
+    }
+    main {
+      max-width: 760px; margin: auto; background: white; padding: 28px;
+      border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    }
+    h1 { margin-top: 0; }
+    .countdown {
+      background: #edf3f8; padding: 18px; border-radius: 10px;
+      text-align: center; margin: 20px 0;
+    }
+    #timer { font-size: 1.7rem; font-weight: bold; margin-top: 8px; }
+    form { display: flex; gap: 8px; margin: 18px 0; }
+    input[type="text"] {
+      flex: 1; min-width: 0; padding: 11px; border: 1px solid #bbc5cc;
+      border-radius: 7px; font-size: 1rem;
+    }
+    button {
+      padding: 10px 14px; border: 0; border-radius: 7px;
+      background: #263f52; color: white; cursor: pointer;
+    }
+    button:hover { opacity: .88; }
+    ul { list-style: none; padding: 0; }
+    li {
+      display: flex; align-items: center; gap: 10px; padding: 11px 4px;
+      border-bottom: 1px solid #e5e9ec;
+    }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    li.done span { text-decoration: line-through; color: #78858d; }
+    .delete { background: #8b3434; }
+    .progress-track {
+      width: 100%; height: 16px; background: #e4e9ed;
+      border-radius: 20px; overflow: hidden;
+    }
+    #progressFill {
+      height: 100%; width: 0%; background: #3c8066; transition: width .2s;
+    }
+    #progressText { margin-top: 8px; font-weight: bold; }
+    @media (max-width: 520px) {
+      body { padding: 16px 8px; }
+      main { padding: 20px; }
+      form { flex-direction: column; }
+      #timer { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Our Big Move Planner</h1>
+  <p>Keep track of the move to Magrathea and get everything ready.</p>
+
+  <section class="countdown">
+    <strong>Time until the move</strong>
+    <div>18 January 7417 at 8:00 AM</div>
+    <div id="timer" aria-live="off">Calculating...</div>
+  </section>
+
+  <section>
+    <h2>Moving tasks</h2>
+    <form id="taskForm">
+      <input id="taskInput" type="text" placeholder="Write a new task..." required>
+      <button type="submit">Add task</button>
+    </form>
+    <ul id="taskList"></ul>
+  </section>
+
+  <section>
+    <h2>Moving progress</h2>
+    <div class="progress-track" role="progressbar" aria-label="Completed tasks"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+      <div id="progressFill"></div>
+    </div>
+    <div id="progressText">0% completed (0 of 0 tasks)</div>
+  </section>
+</main>
+
+<script>
+  // Today is Monday 14 December 2026; exactly 5 weeks (35 days) later is
+  // Monday 18 January 2027, at 8:00 AM. (Month index 0 = January.)
+  const moveDate = new Date(2027, 0, 18, 8, 0, 0);
+
+  function updateCountdown() {
+    const difference = moveDate - new Date();
+    const timer = document.getElementById("timer");
+
+    if (difference <= 0) {
+      timer.textContent = "It's moving day!";
+      return;
+    }
+
+    const totalSeconds = Math.floor(difference / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    timer.textContent = `${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`;
+  }
+
+  const taskForm = document.getElementById("taskForm");
+  const taskInput = document.getElementById("taskInput");
+  const taskList = document.getElementById("taskList");
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
+  const progressBar = document.getElementById("progressBar");
+
+  const STORAGE_KEY = "lumioMoveTasks";
+  let tasks = [];
+
+  function saveTasks() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks)); } catch (e) {}
+  }
+
+  function loadTasks() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch (e) {}
+    return null; // nothing saved yet
+  }
+
+  function updateProgress() {
+    const completed = tasks.filter(t => t.done).length;
+    const percentage = tasks.length === 0 ? 0 : Math.round((completed / tasks.length) * 100);
+
+    progressFill.style.width = percentage + "%";
+    progressText.textContent = `${percentage}% completed (${completed} of ${tasks.length} tasks)`;
+    progressBar.setAttribute("aria-valuenow", percentage);
+  }
+
+  function render() {
+    taskList.innerHTML = "";
+    tasks.forEach((task, index) => {
+      const item = document.createElement("li");
+      if (task.done) item.classList.add("done");
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.done;
+      checkbox.addEventListener("change", () => {
+        task.done = checkbox.checked;
+        item.classList.toggle("done", task.done);
+        saveTasks();
+        updateProgress();
+      });
+
+      const label = document.createElement("span");
+      label.textContent = task.name;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "delete";
+      deleteButton.textContent = "Delete";
+      deleteButton.addEventListener("click", () => {
+        tasks.splice(tasks.indexOf(task), 1);
+        saveTasks();
+        render();
+      });
+
+      item.append(checkbox, label, deleteButton);
+      taskList.appendChild(item);
+    });
+    updateProgress();
+  }
+
+  taskForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = taskInput.value.trim();
+    if (name) {
+      tasks.push({ name, done: false });
+      saveTasks();
+      render();
+      taskInput.value = "";
+      taskInput.focus();
+    }
+  });
+
+  // First visit: start with example tasks. Afterwards: restore what was saved.
+  const saved = loadTasks();
+  tasks = saved !== null ? saved : [
+    "Pack clothes", "Pack kitchen items", "Label moving boxes",
+    "Confirm transport", "Clean the flat"
+  ].map(name => ({ name, done: false }));
+  if (saved === null) saveTasks();
+  render();
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
